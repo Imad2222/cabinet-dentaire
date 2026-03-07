@@ -14,10 +14,22 @@ use App\Livewire\Dentistes\DentisteForm;
 use App\Livewire\Services\ServiceIndex;
 use App\Livewire\Services\ServiceForm;
 use App\Livewire\Admin\UtilisateursIndex;
+use App\Livewire\Site\PageAccueil;
+use App\Livewire\Site\DemandeRendezvous;
 
+// ============================================
+// ROUTES PUBLIQUES — sans connexion requise
+// ============================================
+Route::get('/', PageAccueil::class)->name('accueil');
+Route::get('/accueil', PageAccueil::class)->name('site.accueil');
+Route::get('/demande-rdv', DemandeRendezvous::class)->name('demande.rdv');
+
+// ============================================
+// ROUTES PRIVÉES — connexion requise
+// ============================================
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    Route::get('/', Dashboard::class)->name('dashboard');
+    Route::get('/dashboard', Dashboard::class)->name('dashboard');
 
     // Patients
     Route::get('/patients', PatientIndex::class)->name('patients.index');
@@ -30,7 +42,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/rendezvous/creer', RendezvousForm::class)->name('rendezvous.create');
     Route::get('/rendezvous/{rendezvous}/modifier', RendezvousForm::class)->name('rendezvous.edit');
 
-    // Dossiers médicaux
+    // Dossiers
     Route::get('/dossiers/{rendezvous}', DossierForm::class)->name('dossiers.form');
 
     // Factures
